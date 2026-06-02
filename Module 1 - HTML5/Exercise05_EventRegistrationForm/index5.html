@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+form{
+    width:400px;
+    padding:20px;
+    border:2px solid black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Event Registration</h2>
+
+<form onsubmit="register();return false;">
+
+<input type="text"
+placeholder="Enter Name"
+required
+autofocus>
+
+<br><br>
+
+<input type="email"
+placeholder="Enter Email"
+required>
+
+<br><br>
+
+<input type="date"
+required>
+
+<br><br>
+
+<select required>
+
+<option>Music</option>
+<option>Sports</option>
+<option>Festival</option>
+
+</select>
+
+<br><br>
+
+<textarea
+placeholder="Message">
+</textarea>
+
+<br><br>
+
+<input type="submit">
+
+<br><br>
+
+<output id="msg"></output>
+
+</form>
+
+<script>
+
+function register(){
+
+document.getElementById("msg").innerHTML=
+"Registration Successful";
+
+}
+
+</script>
+
+</body>
+</html>

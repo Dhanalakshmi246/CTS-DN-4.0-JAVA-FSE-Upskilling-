@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Debugging Demo</title>
+</head>
+<body>
+
+<h2>Chrome DevTools Demo</h2>
+
+<button onclick="testDebug()">
+Run
+</button>
+
+<script>
+
+function testDebug(){
+
+let a = 10;
+let b = 20;
+
+console.log("A =", a);
+console.log("B =", b);
+
+let sum = a + b;
+
+console.log("Sum =", sum);
+
+debugger;
+
+alert("Check Console");
+
+}
+
+</script>
+
+</body>
+</html>

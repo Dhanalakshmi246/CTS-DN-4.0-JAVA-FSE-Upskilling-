@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Local Community Event Portal</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#register">Register</a>
+<a href="#feedback">Feedback</a>
+<a href="#location">Location</a>
+
+</nav>
+
+<!-- Main -->
+
+<div id="welcomeBanner">
+
+<h1 class="highlight">
+Welcome to Local Community Event Portal
+</h1>
+
+<p>
+
+Special Offer :
+
+<span style="color:red;font-weight:bold;">
+Free Entry For First 50 Registrations
+</span>
+
+</p>
+
+</div>
+
+<section id="home">
+
+<h2>About Portal</h2>
+
+<p>
+A lightweight portal helping residents
+register for events, locate venues,
+provide feedback and stay connected.
+</p>
+
+</section>
+
+<section id="events">
+
+<h2>Community Events Gallery</h2>
+
+<table>
+
+<tr>
+
+<td>
+<img src="https://picsum.photos/300/200?random=1"
+alt="Music Event"
+title="Music Event"
+ondblclick="enlarge(this)">
+<p>Music Event</p>
+</td>
+
+<td>
+<img src="https://picsum.photos/300/200?random=2"
+alt="Sports Event"
+title="Sports Event"
+ondblclick="enlarge(this)">
+<p>Sports Event</p>
+</td>
+
+<td>
+<img src="https://picsum.photos/300/200?random=3"
+alt="Food Festival"
+title="Food Festival"
+ondblclick="enlarge(this)">
+<p>Food Festival</p>
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="https://picsum.photos/300/200?random=4"
+alt="Art Expo"
+title="Art Expo"
+ondblclick="enlarge(this)">
+<p>Art Expo</p>
+</td>
+
+<td>
+<img src="https://picsum.photos/300/200?random=5"
+alt="Book Fair"
+title="Book Fair"
+ondblclick="enlarge(this)">
+<p>Book Fair</p>
+</td>
+
+<td>
+<img src="https://picsum.photos/300/200?random=6"
+alt="Dance Show"
+title="Dance Show"
+ondblclick="enlarge(this)">
+<p>Dance Show</p>
+</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<section id="register">
+
+<h2>Event Registration</h2>
+
+<form onsubmit="registerEvent(); return false;">
+
+<label>Name</label>
+<input type="text"
+placeholder="Enter Name"
+required
+autofocus>
+
+<br><br>
+
+<label>Email</label>
+<input type="email"
+placeholder="Enter Email"
+required>
+
+<br><br>
+
+<label>Date</label>
+<input type="date"
+required>
+
+<br><br>
+
+<label>Event Type</label>
+
+<select id="eventType" onchange="showFee()">
+
+<option value="">Select Event</option>
+<option value="100">Music Event</option>
+<option value="200">Sports Event</option>
+<option value="300">Food Festival</option>
+
+</select>
+
+<p id="fee"></p>
+
+<label>Message</label>
+
+<textarea
+rows="5"
+id="feedbackBox"
+onkeyup="countChars()"
+placeholder="Enter Message"></textarea>
+
+<p>
+Characters :
+<span id="count">0</span>
+</p>
+
+<input type="submit" value="Register">
+
+<br><br>
+
+<output id="msg"></output>
+
+</form>
+
+</section>
+
+<section id="feedback">
+
+<h2>Feedback Section</h2>
+
+<label>Phone Number</label>
+
+<input type="text"
+id="phone"
+onblur="validatePhone()">
+
+<p id="phoneMsg"></p>
+
+<button onclick="submitFeedback()">
+Submit Feedback
+</button>
+
+</section>
+
+<section>
+
+<h2>User Preferences</h2>
+
+<button onclick="savePreference()">
+Save Preference
+</button>
+
+<button onclick="clearPreference()">
+Clear Preference
+</button>
+
+</section>
+
+<section id="location">
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="findLocation()">
+Find Nearby Events
+</button>
+
+<p id="coordinates"></p>
+
+</section>
+
+<footer>
+
+<p>
+Local Community Event Portal © 2025
+</p>
+
+</footer>
+
+<script>
+
+window.onload=function(){
+
+let saved=
+localStorage.getItem("event");
+
+if(saved)
+document.getElementById("eventType").value=saved;
+
+};
+
+function registerEvent(){
+
+document.getElementById("msg").innerHTML=
+"Registration Successful";
+
+}
+
+function showFee(){
+
+let fee=
+document.getElementById("eventType").value;
+
+document.getElementById("fee").innerHTML=
+"Event Fee : ₹"+fee;
+
+}
+
+function countChars(){
+
+document.getElementById("count").innerHTML=
+document.getElementById("feedbackBox").value.length;
+
+}
+
+function validatePhone(){
+
+let phone=
+document.getElementById("phone").value;
+
+if(phone.length==10)
+document.getElementById("phoneMsg").innerHTML=
+"Valid Phone Number";
+else
+document.getElementById("phoneMsg").innerHTML=
+"Invalid Phone Number";
+
+}
+
+function submitFeedback(){
+
+alert("Feedback Submitted Successfully");
+
+}
+
+function enlarge(img){
+
+img.style.width="400px";
+
+}
+
+function savePreference(){
+
+let value=
+document.getElementById("eventType").value;
+
+localStorage.setItem("event",value);
+sessionStorage.setItem("event",value);
+
+alert("Preference Saved");
+
+}
+
+function clearPreference(){
+
+localStorage.clear();
+sessionStorage.clear();
+
+alert("Preferences Cleared");
+
+}
+
+function findLocation(){
+
+navigator.geolocation.getCurrentPosition(
+
+function(position){
+
+document.getElementById("coordinates").innerHTML=
+
+"Latitude : "+
+position.coords.latitude+
+
+"<br>Longitude : "+
+position.coords.longitude;
+
+},
+
+function(){
+
+document.getElementById("coordinates").innerHTML=
+"Location Permission Denied";
+
+},
+
+{
+enableHighAccuracy:true,
+timeout:5000
+}
+
+);
+
+}
+
+window.onbeforeunload=function(){
+
+return "Are you sure you want to leave?";
+
+};
+
+console.log("Local Community Event Portal Loaded");
+
+</script>
+
+</body>
+</html>
